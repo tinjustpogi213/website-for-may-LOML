@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Hi My Love ❤️</h1>
+    <h2>Will you be my Valentine this February 14? 🌹</h2>
+
+    <div class="buttons">
+        <button class="yes-btn" onclick="showLetterButton()">Yes 💕</button>
+        <button class="no-btn" id="noBtn">No 😢</button>
+    </div>
+
+    <!-- Lalabas lang pag Yes -->
+    <div id="letterButton" class="hidden">
+        <button class="open-letter-btn" onclick="showLetter()">Open My Letter 💌</button>
+    </div>
+
+    <!-- LETTER CONTENT -->
+    <div id="letter" class="hidden">
+
+        <h2>📸 Our Beautiful Memories</h2>
+        <div class="gallery">
+            <img src="image/love.jpg" onclick="openModal(this.src)">
+            <img src="image/love1.jpg" onclick="openModal(this.src)">
+            <img src="image/love2.jpg" onclick="openModal(this.src)">
+            <img src="image/love3.jpg" onclick="openModal(this.src)">
+        </div>
+
+        <h2>🎥 Our Special Video</h2>
+        <div class="video-container">
+            <video controls>
+                <source src="image/VID20231021142522.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <h2>💌 My Love Letter</h2>
+        <p>
+            Hi love, <br><br>
+            Thank you sa pagmamahal at pag-intindi mo palagi sa akin, salamat sa lahat Love
+            Simulan natin simula ng lahat kung pano tayo nagsimula ang sungit mo pa nun love at maloko pako nun
+            nag chat pako sayo nun sa (kala)nakita ko picture mou at parang maykakaiba akong naramdaman 
+            kaya chinat kita nun love at nakita ko din na maganda kaw love syempre love galawang binatilyo
+            pero alam mo nun love di ko talaga inaasahang dadating ka sa buhay ko at akala ko nun 
+            wala nakong dahilan para mabuhay at sobrang depress ko nun love alam mo naman yun
+            at na ikwento ko naman sayo yun love simula ng dumating ka sa buhay ko love ang daming pinagbago
+            ikaw naging inspirasyon ko sa lahat at magpatuloy sa buhay gusto ko magcollege ulit at magbachelor 
+            dahil din sayo yun love ikaw naging inspirasyon ko sa lahat naalala ko pa nung una tayong magkita
+            binigyan moko ng rosario nun at thankful ako love na nasa tamang tao ako alam ko na nung araw na yun
+            ikaw nagbigay ng kulay sa mundo ko love lahat gusto ko makamit dahil inspirasyon kita hanggang ngayon Love
+            kung minsan man di tayo magkaunawaan umabot man tayong magkasawaan na tayong dalawa
+            at umabot man na unahin natin mga responsibility natin sa buhay tandaan mo Love
+            I will always Love You forever unil my last breath at masasabi kong 
+            Ikaw ang pinaka magandang blessing ng buhay ko.
+        </p>
+
+        <h2>🥺 Sorry Letter</h2>
+        <p>
+            Alam kong hindi ako perpekto.
+            May mga pagkakataon na nagkakamali ako at nasasaktan kita.
+            I'm truly sorry sa lahat ng pagkukulang ko.
+            I promise I will grow and be better for you.
+            Sorry Love Ito lang kinaya ko Im sorry sa lahat
+            Mahal na mahal kita, ngayon at palagi. ❤️
+        </p>
+
+    </div>
+
+</div>
+
+<!-- IMAGE MODAL -->
+<div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+<!-- MUSIC -->
+<audio id="loveMusic" src="music/Kyle_Raphael_-_Libu-Libong_Buwan_Uuwian_(mp3.pm).mp3" preload="auto"></audio>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    // YES button
+    window.showLetterButton = function() {
+        document.getElementById("letterButton").classList.remove("hidden");
+        var music = document.getElementById("loveMusic");
+        music.volume = 0.4;
+        music.play();
+    }
+
+    // Show letter
+    window.showLetter = function() {
+        document.getElementById("letter").classList.remove("hidden");
+    }
+
+    // Image modal
+    window.openModal = function(src) {
+        document.getElementById("imageModal").style.display = "block";
+        document.getElementById("modalImg").src = src;
+    }
+
+    window.closeModal = function() {
+        document.getElementById("imageModal").style.display = "none";
+    }
+
+    // NO button lumalayo
+    const noBtn = document.getElementById("noBtn");
+
+    function moveButton() {
+        const container = document.querySelector(".container");
+
+        const maxX = container.clientWidth - noBtn.offsetWidth;
+        const maxY = container.clientHeight - noBtn.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+});
+
+</script>
+
+</body>
+</html>

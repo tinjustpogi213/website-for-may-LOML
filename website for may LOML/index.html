@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Intro content */
+.intro {
+    position: relative;
+    z-index: 4;
+    padding-top: 150px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+    background: white;
+    color: #ff4d6d;
+}
+button:hover {
+    transform: scale(1.1);
+    background: #ffe6ec;
+}
+
+/* Falling Hearts */
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+.heart {
+    position: absolute;
+    top: -10px;
+    color: #fff;
+    animation: fall linear forwards;
+    opacity: 0.8;
+}
+@keyframes fall {
+    to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Valentine Cat GIFs */
+.gif-cat {
+    position: fixed;
+    width: 140px;
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+}
+.gif-cat.left { bottom: 10px; left: 10px; animation: floatLeft 3s ease-in-out infinite; }
+.gif-cat.right { bottom: 10px; right: 10px; animation: floatRight 4s ease-in-out infinite; }
+@keyframes floatLeft {
+    0% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(-2deg); }
+}
+@keyframes floatRight {
+    0% { transform: translateY(0px) rotate(2deg); }
+    50% { transform: translateY(-25px) rotate(-2deg); }
+    100% { transform: translateY(0px) rotate(2deg); }
+}
+
+/* Heart trail style */
+.trail-heart {
+    position: fixed;
+    font-size: 18px;
+    pointer-events: none;
+    opacity: 1;
+    transition: transform 0.4s ease, opacity 0.8s ease;
+    z-index: 6;
+    text-shadow: 0 0 8px #ff99cc;
+}
+</style>
+</head>
+<body>
+
+<!-- Falling Hearts -->
+<div class="hearts"></div>
+
+<!-- Valentine Cat GIFs -->
+<img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" class="gif-cat left" alt="Cute Cat Left">
+<img src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" class="gif-cat right" alt="Cute Cat Right">
+
+<!-- Intro Content -->
+<div class="intro">
+    <h1>Hi My Love ❤️</h1>
+    <p>I made something special for you...</p>
+    <button id="openBtn">Open 💌</button>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" src="music/Sixpence_None_the_Richer_-_Kiss_Me_She_s_All_That_(mp3.pm).mp3" loop></audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+const openBtn = document.getElementById("openBtn");
+const heartsContainer = document.querySelector(".hearts");
+
+let musicStarted = false; // state variable
+
+// Falling hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+// Open button: first click play music, second click redirect
+openBtn.addEventListener("click", () => {
+    if(!musicStarted) {
+        music.volume = 0.4;
+        music.play().catch(() => console.log("Music blocked by browser"));
+        musicStarted = true;
+        openBtn.innerText = "Go to My Letter 💌"; // optional: change button text
+    } else {
+        window.location.href = "myletter.html";
+    }
+});
+
+// Heart trail cursor
+document.addEventListener("mousemove", e => {
+    const heart = document.createElement("div");
+    heart.classList.add("trail-heart");
+    heart.innerText = "❤";
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    
+    const colors = ["#ff4d6d", "#ff99cc", "#fff", "#ff3366"];
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    
+    document.body.appendChild(heart);
+    
+    setTimeout(() => {
+        heart.style.transform = `translateY(-30px) scale(0.5)`;
+        heart.style.opacity = 0;
+    }, 50);
+    setTimeout(() => heart.remove(), 800);
+});
+</script>
+</body>
+</html>
